@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>better a crust of dry bread in peace</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #0d0d0d;
+      color: #e8e8e8;
+      min-height: 100vh;
+    }
+
+    .site-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 5rem 2rem 6rem;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .hero-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-quote {
+      font-size: 26px;
+      font-weight: 400;
+      font-style: italic;
+      color: #e8e8e8;
+      line-height: 1.55;
+      max-width: 600px;
+      margin: 0 auto 1rem;
+    }
+
+    .divider {
+      width: 36px;
+      height: 1px;
+      background: #333;
+      margin: 1.5rem auto;
+    }
+
+    .hero-sub {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      color: #444;
+      letter-spacing: 0.05em;
+    }
+
+    .section-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-section {
+      margin-bottom: 3rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .photo-card {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #1e1e1e;
+      background: #111;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #151515;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-bottom: 1px solid #1e1e1e;
+      color: #2a2a2a;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      overflow: hidden;
+    }
+
+    .photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 12px 14px 14px;
+    }
+
+    .card-title {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #aaa;
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .card-caption {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 3.5rem 0 3rem;
+    }
+
+    .section-divider-line {
+      flex: 1;
+      height: 1px;
+      background: #1e1e1e;
+    }
+
+    .section-divider-text {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 10px;
+      color: #333;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .footer-quote {
+      text-align: center;
+      padding: 3rem 1rem 0;
+      border-top: 1px solid #1a1a1a;
+      margin-top: 4rem;
+    }
+
+    .footer-quote p {
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 400;
+      color: #444;
+      line-height: 1.65;
+      max-width: 520px;
+      margin: 0 auto 0.75rem;
+    }
+
+    .footer-quote span {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      color: #2e2e2e;
+      letter-spacing: 0.1em;
+    }
+
+    .screenshot-section {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+    }
+
+    .screenshot-btn {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #555;
+      background: transparent;
+      border: 1px solid #2a2a2a;
+      padding: 12px 28px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .screenshot-btn:hover {
+      color: #aaa;
+      border-color: #444;
+    }
+
+    .screenshot-btn:active {
+      transform: scale(0.98);
+    }
+
+    .screenshot-btn.loading {
+      color: #333;
+      border-color: #222;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <div class="hero">
+    <p class="hero-label">a school project</p>
+    <h1 class="hero-quote">"Better a crust of dry bread in peace than a feast in fear"</h1>
+    <div class="divider"></div>
+    <p class="hero-sub">a visual study in simplicity, stillness, and the cost of abundance</p>
+  </div>
+
+  <!-- STILLNESS SECTION -->
+  <div class="grid-section">
+    <p class="section-label">The Inner Peace</p>
+
+    <div class="grid-3">
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+          <img src="messydesk.jpeg" alt="quiet corner"> 
+          photo 1
+        </div>
+        <div class="card-body">
+          <p class="card-title">Messy Desk</p>
+          <p class="card-caption">simple tools, big dreams, quiet mind.</p>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+          <img src="boyinhoodie.jpeg" alt="boy in hoodie">
+        </div>
+        <div class="card-body">
+          <p class="card-title">Rainy Field</p>
+          <p class="card-caption">i'd rather be alone in the rain than fake in a crowd.</p>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+          <img src="couch.jpeg" alt="studying alone">
+        </div>
+        <div class="card-body">
+          <p class="card-title">Couch Chill</p>
+          <p class="card-caption">real ones don't need a party to have a good time.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="grid-2">
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+          <img src="emptydesk.jpeg" alt="empty classroom"> 
+        </div>
+        <div class="card-body">
+          <p class="card-title">Empty Desk</p>
+          <p class="card-caption">silence is the loudest form of peace.</p>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+           <img src="teacher.jpeg" alt="simple snack"> 
+        </div>
+        <div class="card-body">
+          <p class="card-title">The Test</p>
+          <p class="card-caption">Grades are temporary, but the peace is forever.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <span class="section-divider-text">vs</span>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <!-- NOISE SECTION -->
+  <div class="grid-section">
+    <p class="section-label">The struggle & The storm</p>
+
+    <div class="grid-2" style="margin-bottom: 14px;">
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+          <img src="treegreysky.jpeg" alt="crowded cafeteria"> 
+        </div>
+        <div class="card-body">
+          <p class="card-title">Bare Tree</p>
+          <p class="card-caption">standing tall even when things look empty.</p>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+          <img src="sunset.jpeg" alt="overwhelmed"> 
+        </div>
+        <div class="card-body">
+          <p class="card-title">Dark Sunset</p>
+          <p class="card-caption">there's beauty in the shadows if you look closely.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="grid-2">
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+          <img src="nightpark.jpeg" alt="messy desk">
+        </div>
+        <div class="card-body">
+          <p class="card-title">Night Walk</p>
+          <p class="card-caption">the road is long, but at least it's mine.</p>
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder">
+          <img src="classphone.jpeg" alt="packed hallway"> 
+        </div>
+        <div class="card-body">
+          <p class="card-title">Classroom</p>
+          <p class="card-caption">we don't have much, but we have each other.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-quote">
+    <p>"better a crust of dry bread in peace than a feast in fear"</p>
+    <span>proverbs 17:1</span>
+  </div>
+
+  <!-- SCREENSHOT BUTTON -->
+  <div class="screenshot-section">
+    <button class="screenshot-btn" id="screenshotBtn" onclick="takeScreenshot()">
+      save as image
+    </button>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  function takeScreenshot() {
+    const btn = document.getElementById('screenshotBtn');
+    btn.textContent = 'capturing...';
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    html2canvas(document.body, {
+      backgroundColor: '#0d0d0d',
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      scrollY: 0,
+      windowHeight: document.body.scrollHeight
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'collage-project.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      btn.textContent = 'saved!';
+      setTimeout(() => {
+        btn.textContent = 'save as image';
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }, 2000);
+    }).catch(() => {
+      btn.textContent = 'try again';
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    });
+  }
+</script>
+
+
+</html>
